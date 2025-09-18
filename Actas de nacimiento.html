@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acta de Nacimiento - Formulario Oficial</title>
+    <style>
+        /* ===== RESET Y ESTILOS BASE ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: 
+                radial-gradient(#e0e0e0 1px, transparent 1px),
+                radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* ===== CONTENEDOR PARA FONDO PERSONALIZABLE ===== */
+        .background-container {
+            background-image: url('imagen23.');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+
+        }
+
+        /* ===== CLASES DE UTILIDAD ===== */
+        .flex { display: flex; }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .flex-between { display: flex; align-items: center; justify-content: space-between; }
+        .flex-column { flex-direction: column; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+        .full-width { width: 100%; }
+        
+        .mt-1 { margin-top: 8px; }
+        .mt-2 { margin-top: 16px; }
+        .mt-3 { margin-top: 24px; }
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+        .p-1 { padding: 8px; }
+        .p-2 { padding: 16px; }
+        .p-3 { padding: 24px; }
+
+        /* ===== COMPONENTES PRINCIPALES ===== */
+        .header-info {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .header-info h1 {
+            color: #1a237e;
+            margin-bottom: 10px;
+        }
+        
+        .instructions {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #2e7d32;
+            margin-bottom: 20px;
+            font-size: 14px;
+            width: 100%;
+        }
+        
+        .certificate-container {
+            width: 100%;
+            background: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+            border: 1px solid #c5c5c5;
+            position: relative;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .certificate {
+            border: 2px solid #2e7d32;
+            padding: 35px;
+            background: white;
+            position: relative;
+            background-image: 
+                url("data:");
+            background-size: 200px;
+            background-attachment: fixed;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 2px solid #2e7d32;
+        }
+        
+        .country {
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: #1b5e20;
+            font-weight: bold;
+        }
+        
+        .document-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #2e7d32;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .document-number {
+            font-size: 16px;
+            color: #555;
+            background: #f1f8e9;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .document-number input {
+            width: 150px;
+            padding: 5px 10px;
+            border: 1px solid #c8e6c9;
+            border-radius: 3px;
+            font-size: 15px;
+            text-align: center;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            border-left: 3px solid #2e7d32;
+        }
+        
+        .form-section h3 {
+            font-size: 17px;
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #c8e6c9;
+            width: 100%;
+            color: #1b5e20;
+        }
+        
+        .form-row {
+            display: flex;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #33691e;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #d32f2f;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #c8e6c9;
+            border-radius: 4px;
+            font-size: 15px;
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #fff;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2e7d32;
+            box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+        }
+        
+        .help-text {
+            font-size: 12px;
+            color: #689f38;
+            margin-top: 4px;
+            font-style: italic;
+        }
+        
+        .official-stamp {
+            position: absolute;
+            bottom: 40px;
+            right: 60px;
+            width: 150px;
+            height: 150px;
+            border: 2px solid #2e7d32;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.8;
+            transform: rotate(15deg);
+            pointer-events: none;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .official-stamp:before {
+            content: "SELLO OFICIAL";
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .signature-area {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .signature-box {
+            width: 250px;
+            text-align: center;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #2e7d32;
+            padding-top: 5px;
+            margin-top: 40px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #757575;
+            padding: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .form-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-print {
+            background: #388e3c;
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background: #2e7d32;
+        }
+        
+        .btn-reset {
+            background: #f5f5f5;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+        
+        .btn-reset:hover {
+            background: #e0e0e0;
+        }
+        
+        .btn-submit {
+            background: #1a237e;
+            color: white;
+        }
+        
+        .btn-submit:hover {
+            background: #303f9f;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 30%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 60px;
+            color: rgba(46, 125, 50, 0.03);
+            transform: rotate(-45deg);
+            pointer-events: none;
+        }
+        
+        .form-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #e8f5e9;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        /* ===== MEDIA QUERIES ===== */
+        @media print {
+            body {
+                background: none;
+            }
+            
+            .background-container {
+                background: none;
+                padding: 0;
+            }
+            
+            .header-info, .instructions, .form-buttons {
+                display: none;
+            }
+            
+            .certificate-container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+            
+            .certificate {
+                border: 2px solid #000;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .background-container {
+                padding: 15px;
+            }
+            
+            .certificate {
+                padding: 20px;
+            }
+            
+            .form-group {
+                min-width: 100%;
+            }
+            
+            .signature-box {
+                width: 100%;
+            }
+            
+            .form-row {
+                gap: 0;
+            }
+            
+            .official-stamp {
+                position: relative;
+                margin: 20px auto;
+                right: auto;
+                bottom: auto;
+            }
+            
+            .header {
+                text-align: center;
+            }
+            
+            .document-number {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .form-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor para el fondo personalizable -->
+    <div class="background-container">
+        <div class="header-info">
+            <h1>Registro Civil</h1>
+        </div>
+        
+        <div class="instructions">
+            <strong>Instrucciones:</strong> Complete todos los campos marcados con asterisco (*). Después de llenar el formulario, puede imprimirlo para su registro.
+        </div>
+
+        <div class="certificate-container">
+            <div class="certificate">
+                <div class=""></div>
+                
+                <div class="header">
+                    <div class="country">REPÚBLICA MEXICANA</div>
+                    <div class="document-title">ACTA DE NACIMIENTO</div>
+                    <div class="document-number">
+                        <span>Nº REG:</span>
+                        <input type="text" value="2024-008532-MX" readonly>
+                    </div>
+                </div>
+                
+                <div class="form-info">
+                    <div><strong>Fecha de elaboración:</strong> <span id="currentDate"></span></div>
+                    <div><strong>Folio:</strong> <span id="folioNumber"></span></div>
+                </div>
+                
+                <form id="birthCertificateForm">
+                    <div class="form-section">
+                        <h3>DATOS DEL RECIÉN NACIDO</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombre" class="required">Nombre(s):</label>
+                                <input type="text" id="nombre" required placeholder="Escriba el nombre">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="apellidos" class="required">Apellido(s):</label>
+                                <input type="text" id="apellidos" required placeholder="Escriba los apellidos">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fechaNacimiento" class="required">Fecha de Nacimiento:</label>
+                                <input type="date" id="fechaNacimiento" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="horaNacimiento" class="required">Hora de Nacimiento:</label>
+                                <input type="time" id="horaNacimiento" required>
+                                <div class="help-text">Formato: HH:MM (24 horas)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="lugarNacimiento" class="required">Lugar de Nacimiento:</label>
+                                <input type="text" id="lugarNacimiento" required placeholder="Hospital, clínica, domicilio">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="municipio" class="required">Municipio/Alcaldía:</label>
+                                <input type="text" id="municipio" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="estado" class="required">Estado:</label>
+                                <input type="text" id="estado" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="sexo" class="required">Sexo:</label>
+                                <select id="sexo" required>
+                                    <option value="">Seleccione</option>
+                                    <option value="M">Masculino</option>
+                                    <option value="F">Femenino</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>DATOS DEL PADRE</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombrePadre" class="required">Nombre Completo:</label>
+                                <input type="text" id="nombrePadre" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nacionalidadPadre" class="required">Nacionalidad:</label>
+                                <input type="text" id="nacionalidadPadre" required value="Mexicana">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="edadPadre" class="required">Edad:</label>
+                                <input type="number" id="edadPadre" required min="16" max="100">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>DATOS DE LA MADRE</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nombreMadre" class="required">Nombre Completo:</label>
+                                <input type="text" id="nombreMadre" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nacionalidadMadre" class="required">Nacionalidad:</label>
+                                <input type="text" id="nacionalidadMadre" required value="Mexicana">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="edadMadre" class="required">Edad:</label>
+                                <input type="number" id="edadMadre" required min="16" max="100">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3>DATOS DEL REGISTRO</h3>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fechaRegistro" class="required">Fecha de Registro:</label>
+                                <input type="date" id="fechaRegistro" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="libro" class="required">Libro:</label>
+                                <input type="text" id="libro" required placeholder="Ej: 15">
+                                <div class="help-text">Número del libro de registro</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="foja" class="required">Foja:</label>
+                                <input type="text" id="foja" required placeholder="Ej: 238">
+                                <div class="help-text">Número de página en el libro</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="numeroActa" class="required">Número de Acta:</label>
+                                <input type="text" id="numeroActa" required placeholder="Ej: 723">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="oficial" class="required">Oficial del Registro Civil:</label>
+                                <input type="text" id="oficial" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="signature-area">
+                        <div class="signature-box">
+                            <p>Firma del Padre</p>
+                            <div class="signature-line"></div>
+                        </div>
+                        
+                        <div class="signature-box">
+                            <p>Firma de la Madre</p>
+                            <div class="signature-line"></div>
+                        </div>
+                        
+                        <div class="signature-box">
+                            <p>Firma del Oficial del Registro Civil</p>
+                            <div class="signature-line"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-print" onclick="window.print()">
+                            <span>🖨️</span> Imprimir Formulario
+                        </button>
+                        <button type="reset" class="btn btn-reset">
+                            <span>🗑️</span> Limpiar Formulario
+                        </button>
+                        <button type="button" class="btn btn-submit" onclick="validateForm()">
+                            <span>📋</span> Enviar para Registro
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="official-stamp"></div>
+                
+                <div class="footer">
+                    <p>Documento con valor legal - Este es un ejemplo demostrativo sin validez oficial</p>
+                    <p>© 2023 - Sistema de Registro Civil</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Establecer la fecha actual
+        const now = new Date();
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('es-MX');
+        
+        // Generar número de folio
+        document.getElementById('folioNumber').textContent = 'REG-' + now.getFullYear() + '-' + Math.floor(Math.random() * 10000);
+        
+        // Establecer la fecha actual como valor por defecto para la fecha de registro
+        document.getElementById('fechaRegistro').valueAsDate = now;
+        
+        // Generar un número de acta aleatorio como ejemplo
+        document.getElementById('numeroActa').value = Math.floor(Math.random() * 1000);
+        
+        // Validación del formulario
+        function validateForm() {
+            const form = document.getElementById('birthCertificateForm');
+            if (!form.checkValidity()) {
+                alert('Por favor, complete todos los campos obligatorios correctamente.');
+                return;
+            }
+            
+            // Simular envío exitoso
+            alert('Formulario completado con éxito. En un sistema real, estos datos se enviarían para su registro oficial.');
+            
+            // Aquí iría el código para enviar los datos a un servidor en una aplicación real
+        }
+        
+        // Ayuda para campos específicos
+        function showHelp(field) {
+            const helpMessages = {
+                libro: "Número del libro físico donde se registrará el acta. Ej: 15",
+                foja: "Número de página dentro del libro donde se registrará el acta. Ej: 238",
+                numeroActa: "Número consecutivo del acta dentro de la foja. Ej: 723"
+            };
+            
+            alert(helpMessages[field] || "Información de ayuda no disponible");
+        }
+    </script>
+</body>
+</html>
